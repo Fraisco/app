@@ -70,6 +70,7 @@ export default function Recargar() {
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     // eslint-disable-next-line react-hooks/set-state-in-effect
     refreshCards();
   }, []);
