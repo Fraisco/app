@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Card as CardUI } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,14 +12,7 @@ import { Separator } from "@/components/ui/separator";
 import { api, safeRequest } from "@/lib/api";
 import { formatCOP, formatDateTime } from "@/lib/format";
 
-const BANKS = [
-  "Bancolombia",
-  "Davivienda",
-  "Banco de Bogotá",
-  "BBVA",
-  "Nequi",
-  "Banco Popular",
-];
+const BANKS = ["Bancolombia", "Davivienda", "Banco de Bogotá", "BBVA", "Nequi", "Banco Popular"];
 
 function statusMeta(status) {
   const map = {
@@ -51,34 +45,32 @@ export default function Recargar() {
   const selectedCard = useMemo(() => cards.find((c) => c.id === selectedCardId), [cards, selectedCardId]);
   const selectedBalance = balances[selectedCardId] ?? 0;
 
-  async function refreshCards() {
+  const refreshCards = useCallback(async () => {
     const res = await safeRequest(api.get("/cards"));
     if (!res.ok) {
       setError(res.error);
       return;
     }
-    setCards(res.data);
-    if (!selectedCardId && res.data.length) {
-      setSelectedCardId(res.data[0].id);
-    }
-  }
 
-  async function refreshBalance(cardId) {
+    setCards(res.data);
+    if (res.data.length) {
+      setSelectedCardId((prev) => prev || res.data[0].id);
+    }
+  }, []);
+
+  const refreshBalance = useCallback(async (cardId) => {
     const res = await safeRequest(api.get(`/balance/${cardId}`));
     if (!res.ok) return;
     setBalances((prev) => ({ ...prev, [cardId]: res.data.balance_cop }));
-  }
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    refreshCards();
   }, []);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    refreshCards();
+  }, [refreshCards]);
+
+  useEffect(() => {
     if (selectedCardId) refreshBalance(selectedCardId);
-  }, [selectedCardId]);
+  }, [selectedCardId, refreshBalance]);
 
   async function createCard() {
     setError(null);
@@ -469,7 +461,11 @@ export default function Recargar() {
                     className="rounded-full border border-white/15 bg-white/5 text-white hover:bg-white/10 disabled:opacity-50"
                     disabled={
                       loading ||
-                      !(activeTopup.topup.status === "PAYMENT_APPROVED" || activeTopup.topup.status === "SENT_TO_OPERATOR" || activeTopup.topup.status === "APPLIED")
+                      !(
+                        activeTopup.topup.status === "PAYMENT_APPROVED" ||
+                        activeTopup.topup.status === "SENT_TO_OPERATOR" ||
+                        activeTopup.topup.status === "APPLIED"
+                      )
                     }
                     onClick={sendToOperator}
                   >

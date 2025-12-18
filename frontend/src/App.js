@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useCallback, useEffect, useState } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import AppShell from "@/components/AppShell";
@@ -13,7 +14,7 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [booting, setBooting] = useState(true);
 
-  async function loadMe() {
+  const loadMe = useCallback(async () => {
     const token = getToken();
     if (!token) {
       setUser(null);
@@ -30,12 +31,11 @@ export default function App() {
 
     setUser(res.data);
     setBooting(false);
-  }
+  }, []);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadMe();
-  }, []);
+  }, [loadMe]);
 
   if (booting) {
     return (

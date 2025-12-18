@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Card as CardUI } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,7 @@ export default function Historial() {
   const [filterCardId, setFilterCardId] = useState("all");
   const [error, setError] = useState(null);
 
-  async function refresh() {
+  const refresh = useCallback(async () => {
     setError(null);
 
     const cRes = await safeRequest(api.get("/cards"));
@@ -41,12 +42,11 @@ export default function Historial() {
       return;
     }
     setTopups(tRes.data);
-  }
+  }, []);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh();
-  }, []);
+  }, [refresh]);
 
   const filtered = useMemo(() => {
     if (filterCardId === "all") return topups;
@@ -108,11 +108,21 @@ export default function Historial() {
 
       <CardUI data-testid="historial-list-card" className="border-white/10 bg-white/5 p-0 text-white overflow-hidden">
         <div className="grid grid-cols-12 gap-3 px-4 py-3 text-xs text-white/60">
-          <div data-testid="historial-col-date" className="col-span-3">Fecha</div>
-          <div data-testid="historial-col-card" className="col-span-3">Tarjeta</div>
-          <div data-testid="historial-col-amount" className="col-span-2">Monto</div>
-          <div data-testid="historial-col-status" className="col-span-2">Estado</div>
-          <div data-testid="historial-col-ref" className="col-span-2">Referencia</div>
+          <div data-testid="historial-col-date" className="col-span-3">
+            Fecha
+          </div>
+          <div data-testid="historial-col-card" className="col-span-3">
+            Tarjeta
+          </div>
+          <div data-testid="historial-col-amount" className="col-span-2">
+            Monto
+          </div>
+          <div data-testid="historial-col-status" className="col-span-2">
+            Estado
+          </div>
+          <div data-testid="historial-col-ref" className="col-span-2">
+            Referencia
+          </div>
         </div>
         <Separator className="bg-white/10" />
 
@@ -148,6 +158,13 @@ export default function Historial() {
             ))}
           </div>
         )}
+      </CardUI>
+
+      <CardUI data-testid="historial-summary-card" className="border-white/10 bg-white/5 p-5 text-white">
+        <div className="text-sm text-white/60">Total (vista actual)</div>
+        <div data-testid="historial-total" className="mt-1 text-xl font-semibold">
+          {formatCOP(filtered.reduce((acc, t) => acc + (t.amount_cop || 0), 0))}
+        </div>
       </CardUI>
     </div>
   );
