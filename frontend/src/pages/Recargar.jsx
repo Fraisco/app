@@ -64,11 +64,18 @@ export default function Recargar() {
   }, []);
 
   useEffect(() => {
-    refreshCards();
+    const t = setTimeout(() => {
+      refreshCards();
+    }, 0);
+    return () => clearTimeout(t);
   }, [refreshCards]);
 
   useEffect(() => {
-    if (selectedCardId) refreshBalance(selectedCardId);
+    if (!selectedCardId) return;
+    const t = setTimeout(() => {
+      refreshBalance(selectedCardId);
+    }, 0);
+    return () => clearTimeout(t);
   }, [selectedCardId, refreshBalance]);
 
   async function createCard() {

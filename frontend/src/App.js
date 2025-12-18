@@ -33,7 +33,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    loadMe();
+    const t = setTimeout(() => {
+      loadMe();
+    }, 0);
+    return () => clearTimeout(t);
   }, [loadMe]);
 
   if (booting) {

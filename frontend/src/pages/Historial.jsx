@@ -44,7 +44,10 @@ export default function Historial() {
   }, []);
 
   useEffect(() => {
-    refresh();
+    const t = setTimeout(() => {
+      refresh();
+    }, 0);
+    return () => clearTimeout(t);
   }, [refresh]);
 
   const filtered = useMemo(() => {
