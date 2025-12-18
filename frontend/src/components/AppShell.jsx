@@ -14,7 +14,10 @@ export default function AppShell({ user, children }) {
   ];
 
   return (
-    <div data-testid="app-shell" className="min-h-screen bg-[radial-gradient(1200px_circle_at_10%_10%,rgba(99,102,241,0.10),transparent_45%),radial-gradient(900px_circle_at_90%_20%,rgba(20,184,166,0.10),transparent_50%),linear-gradient(180deg,#070A12, #0B1020 50%, #070A12)] text-white">
+    <div
+      data-testid="app-shell"
+      className="dark min-h-screen bg-[#070A12] bg-[radial-gradient(1200px_circle_at_10%_10%,rgba(99,102,241,0.10),transparent_45%),radial-gradient(900px_circle_at_90%_20%,rgba(20,184,166,0.10),transparent_50%),linear-gradient(180deg,#070A12,#0B1020_50%,#070A12)] text-white"
+    >
       <header className="sticky top-0 z-30 border-b border-white/10 bg-black/30 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-3">
