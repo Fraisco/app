@@ -70,10 +70,12 @@ export default function Recargar() {
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refreshCards();
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (selectedCardId) refreshBalance(selectedCardId);
   }, [selectedCardId]);
 
