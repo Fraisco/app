@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/set-state-in-effect */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Card as CardUI } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
