@@ -71,12 +71,10 @@ export default function Recargar() {
 
   useEffect(() => {
     refreshCards();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (selectedCardId) refreshBalance(selectedCardId);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCardId]);
 
   async function createCard() {
