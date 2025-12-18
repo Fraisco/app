@@ -82,7 +82,7 @@ class MegaBusAPITester:
         """Test user registration"""
         timestamp = datetime.now().strftime("%H%M%S")
         self.user_data = {
-            "email": f"test_{timestamp}@megabus.test",
+            "email": f"test_{timestamp}@example.com",
             "password": "TestPass123!",
             "full_name": f"Test User {timestamp}",
             "accept_privacy": True
